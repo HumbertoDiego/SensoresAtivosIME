@@ -139,18 +139,18 @@ def contributions(save_image=True):
     phases=[flat_relative,topo,deform]
     labels=[
         ('A  Terra plana, estática', 'ΔH espacial = 0 m',
-         'Fase geométrica: Terra plana NÃO removida',
-         'Há franjas sem movimento: a baseline muda a distância de visada.'),
+         'Fase geométrica: Há franjas sem movimento.',
+         ''),
         ('B  Relevo, estático nas duas datas', 'ΔH espacial em relação ao plano [m]',
          'Fase topográfica: Terra plana removida',
-         'O mesmo relevo é visto de posições diferentes; não houve deformação.'),
+         ''),
         ('C  Deformação vertical entre datas', 'ΔH temporal = H₂ − H₁ [m]',
          'Fase de deformação: geometria estática removida',
-         'Elevação máxima de 0,12 m; a fase responde à projeção em LOS.'),
+         ''),
     ]
     fig=plt.figure(figsize=(14,16),layout='constrained')
     grid=fig.add_gridspec(3,2,width_ratios=[1.05,1])
-    fig.suptitle('05  |  ΔH simulado → padrão de franjas\nTerra plana, relevo e deformação',
+    fig.suptitle('Padrão de franjas\nTerra plana, relevo e deformação simuladas',
                  size=21,weight='bold')
     for row,(height,phi,(title,zlabel,phase_title,note)) in enumerate(zip(fields,phases,labels)):
         ax=fig.add_subplot(grid[row,0],projection='3d')
@@ -193,9 +193,6 @@ def contributions(save_image=True):
         cb=fig.colorbar(im,ax=bx,orientation='vertical',shrink=.82,pad=.03,
                         ticks=[-np.pi,0,np.pi])
         cb.ax.set_yticklabels(['−π','0','π']);cb.set_label('Fase embrulhada [rad]')
-    fig.supxlabel('SIMULAÇÃO GEOMÉTRICA • λ = 5,55 cm • incidência ≈ 35° • baseline perpendicular = 120 m\n'
-                  'Escalas verticais distintas e exageradas. Sem atmosfera nem ruído. Cada linha isola uma contribuição.',
-                  size=11)
     if save_image:
         save(fig,'05_contribuicoes.png')
     return fig
