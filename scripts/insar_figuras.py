@@ -20,59 +20,6 @@ def save(fig, name):
     fig.savefig(OUT / name, dpi=120, bbox_inches='tight')
     plt.close(fig)
 
-
-def geometry():
-    fig, (ax, bx) = plt.subplots(1, 2, figsize=(14, 6), constrained_layout=True)
-    fig.suptitle('01  |  Duas passagens, o mesmo espalhador', fontsize=20, fontweight='bold')
-    ax.set(xlim=(0, 10), ylim=(0, 8)); ax.axis('off')
-    x = np.linspace(0, 10, 200)
-    ground = 1.0 + .16*np.sin(x*1.5)
-    ax.fill_between(x, 0, ground, color='#d6c9a9')
-    s1, s2, p1, p2 = (1.8, 6.8), (3.0, 6.9), (7.2, 1.0), (7.0, 1.5)
-    for sat, point, color, label in [(s1, p1, BLUE, 't₁: antes'), (s2, p2, RED, 't₂: depois')]:
-        ax.scatter(*sat, s=260, marker='s', color=color)
-        ax.scatter(*point, s=80, color=color, zorder=4)
-        ax.plot([sat[0], point[0]], [sat[1], point[1]], color=color, lw=2)
-        ax.text(sat[0]-.6, sat[1]+.5, label, color=color, weight='bold')
-    ax.annotate('', xy=s2, xytext=s1, arrowprops=dict(arrowstyle='<->', color='#555'))
-    ax.text(2.25, 6.2, 'B: baseline orbital', fontsize=10)
-    ax.text(3.9, 3.5, 'R₁', color=BLUE, size=16)
-    ax.text(5.0, 4.5, 'R₂', color=RED, size=16)
-    ax.annotate('', xy=p2, xytext=p1, arrowprops=dict(arrowstyle='->', lw=3, color='#333'))
-    ax.text(7.35, 1.65, 'movimento do alvo', fontsize=10)
-    ax.text(.3, .15, 'Geometria esquemática • sem escala', fontsize=10)
-    bx.axis('off')
-    items = [
-        ('1  Preservar fase', 'S₁ = A₁ exp(jφ₁)     S₂ = A₂ exp(jφ₂)'),
-        ('2  Corregistrar', 'Cada pixel deve representar a mesma região do terreno.'),
-        ('3  Comparar', 'Interferograma: produto complexo com um conjugado.'),
-        ('4  Separar contribuições', 'Órbita + relevo + movimento + atmosfera + ruído.'),
-    ]
-    for i, (title, txt) in enumerate(items):
-        y = .88-i*.22
-        bx.text(.03, y, title, size=14, weight='bold', color=BLUE, transform=bx.transAxes)
-        bx.text(.03, y-.09, txt, size=11, transform=bx.transAxes, wrap=True)
-    save(fig, '01_geometria.png')
-
-
-def fringes():
-    x = np.linspace(-25, 25, 500); y = np.linspace(-25, 25, 500)
-    X, Y = np.meshgrid(x, y)
-    d = .12*np.exp(-((X+4)**2/90+Y**2/150))-.06*np.exp(-((X-7)**2/55+Y**2/120))
-    phase = -4*np.pi*d/LAMBDA
-    wrapped = np.angle(np.exp(1j*phase))
-    fig, axes = plt.subplots(1, 3, figsize=(16, 5.5), constrained_layout=True)
-    fig.suptitle('02  |  De deslocamento contínuo a franjas • SIMULAÇÃO', fontsize=20, weight='bold')
-    datasets = [(d*100, 'Deslocamento LOS prescrito', 'RdBu_r', -12, 12, 'cm • positivo = aproximação'),
-                (phase, 'Fase contínua (conhecida no modelo)', 'RdBu', -28, 28, 'rad'),
-                (wrapped, 'Fase embrulhada: só um ciclo é visível', 'twilight', -np.pi, np.pi, 'rad')]
-    for ax, (a, title, cmap, lo, hi, unit) in zip(axes, datasets):
-        im=ax.imshow(a, extent=(-25,25,-25,25), origin='lower', cmap=cmap, vmin=lo, vmax=hi)
-        ax.set(title=title, xlabel='Distância sintética [km]', ylabel='Distância sintética [km]')
-        fig.colorbar(im, ax=ax, orientation='horizontal', label=unit, shrink=.9)
-    save(fig, '02_franjas.png')
-
-
 def unwrap():
     x=np.linspace(0, 1, 900); d=.105*x+.005*np.sin(8*x)
     phase=-4*np.pi*d/LAMBDA; wrapped=np.angle(np.exp(1j*phase))
@@ -198,32 +145,10 @@ def contributions(save_image=True):
     return fig
 
 
-def pipeline():
-    fig, ax=plt.subplots(figsize=(15,8)); ax.set(xlim=(0,15),ylim=(0,8)); ax.axis('off')
-    fig.suptitle('06  |  DInSAR com Sentinel-1 TOPS: do par SLC ao mapa',size=20,weight='bold')
-    labels=[('SLC antes + depois','Mesma geometria / VV'),('Split + órbitas','Mesma subfaixa e bursts'),
-            ('Back-Geocoding + ESD','Alinhamento fino TOPS'),('Interferograma + coerência','Conjugado; remove Terra plana'),
-            ('Deburst + TopoPhaseRemoval','Remove a contribuição do MDE'),('Multilook complexo + Goldstein','Melhora a leitura; reduz detalhe'),
-            ('SNAPHU externo','Recupera ciclos; exige controle'),('Fase → LOS → geocodificação','Referência + máscara + interpretação')]
-    coords=[(2,6.7),(5.5,6.7),(9,6.7),(12.5,6.7),(12.5,3.9),(9,3.9),(5.5,3.9),(2,3.9)]
-    for i,((title,desc),(x,y)) in enumerate(zip(labels,coords)):
-        box=FancyBboxPatch((x-1.55,y-.65),3.1,1.3,boxstyle='round,pad=0.12',
-                           facecolor='white',edgecolor=BLUE,linewidth=1.8)
-        ax.add_patch(box)
-        ax.text(x,y+.17,title,ha='center',va='center',size=10,weight='bold',wrap=True)
-        ax.text(x,y-.29,desc,ha='center',va='center',size=8.5)
-        if i:
-            xp,yp=coords[i-1]; dx=x-xp; dy=y-yp
-            start=(xp+np.sign(dx)*1.7,yp) if dx else (xp,yp-.85)
-            end=(x-np.sign(dx)*1.7,y) if dx else (x,y+.85)
-            ax.add_patch(FancyArrowPatch(start,end,arrowstyle='-|>',mutation_scale=15,color=BLUE,lw=2))
-    ax.text(7.5,1.5,'Grafo 01: termina no interferograma filtrado, ainda embrulhado.',ha='center',size=14,color=BLUE)
-    ax.text(7.5,.85,'Desenrolamento é externo ao GPT: exportar → SNAPHU → importar → converter → projetar.',ha='center',size=12)
-    save(fig,'06_fluxo.png')
 
 
 def main():
-    for func in [geometry,fringes,unwrap,coherence,contributions,pipeline]:
+    for func in [unwrap,coherence,contributions]:
         func()
     print(f'Seis figuras científicas salvas em {OUT}')
 
