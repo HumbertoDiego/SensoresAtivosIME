@@ -225,3 +225,6 @@ material/
 *_cred.txt
 outputs/insar_kumamoto/
 graphs/
+*.tif
+*.xml
+outputs/*

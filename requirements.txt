@@ -13,3 +13,4 @@ tqdm>=4.66,<5
 rasterio>=1.4,<2
 geopandas
 folium
+contextily

@@ -6,7 +6,7 @@ import requests
 from tqdm.auto import tqdm
 
 # Busca pública no catálogo STAC da Copernicus (não requer credenciais).
-def busca_cena_sentinel1_slc_iw(data = datetime(2026, 11, 26, 0, 0, 0, tzinfo=timezone.utc), lon_lat=[-60.0217, -3.1190]  ):
+def busca_cena_sentinel1_slc_iw(data = datetime(2026, 11, 26, 0, 0, 0, tzinfo=timezone.utc), lon_lat=[-60.0217, -3.1190], ascending=None ):
     """Busca a cena SLC IW mais recente sobre Manaus nos últimos 30 dias."""
     catalogo = Client.open("https://stac.dataspace.copernicus.eu/v1/", timeout=60)
     inicio = data - timedelta(days=30)
@@ -23,6 +23,12 @@ def busca_cena_sentinel1_slc_iw(data = datetime(2026, 11, 26, 0, 0, 0, tzinfo=ti
     # IW é o modo de aquisição utilizado neste exemplo.
     cenas_slc = [item for item in busca.items()
                 if item.properties.get("sar:instrument_mode") == "IW"]
+
+    if ascending is not None:
+        if ascending:
+            return [item for item in cenas_slc if item.properties.get("sat:orbit_state") == "ascending"]
+        else:
+            return [item for item in cenas_slc if item.properties.get("sat:orbit_state") == "descending"]
     return cenas_slc
 
 def get_coperinicus_credentials(file_path='copernicus_cred.txt'):
@@ -63,7 +69,7 @@ def download_cena_sentinel1(cena_slc):
     print(f"Tamanho informado: {produto.get('ContentLength', 0) / 1024**3:.2f} GiB")
 
     if arquivo_slc.exists() and zipfile.is_zipfile(arquivo_slc):
-        print(f"Produto já disponível: {arquivo_slc.resolve()}")
+        print(f"Produto já disponível: {arquivo_slc.resolve().relative_to(Path('.').resolve())}")
     else:
         usuario, senha = get_coperinicus_credentials()
         autenticacao = requests.post(
@@ -82,7 +88,11 @@ def download_cena_sentinel1(cena_slc):
                 raise RuntimeError(f"Falha no download (HTTP {resposta_download.status_code}).")
             total = int(resposta_download.headers.get("Content-Length", 0))
             with parcial.open("wb") as destino, tqdm(
-                total=total or None, unit="B", unit_scale=True, desc="Downloading..."
+                total=total or None, 
+                unit="B", 
+                unit_scale=True,
+                unit_divisor=1024,
+                desc="Downloading..."
             ) as progresso:
                 for bloco in resposta_download.iter_content(chunk_size=8 * 1024 * 1024):
                     if bloco:
@@ -95,6 +105,7 @@ def download_cena_sentinel1(cena_slc):
         parcial.replace(arquivo_slc)
 
         print(f"Download concluído: {arquivo_slc.resolve()}")
+    return arquivo_slc.as_posix()
 
 def main():
     print("")

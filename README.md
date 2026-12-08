@@ -18,19 +18,15 @@ NECESSIDADE DE ALTERAÇÕES
 
 ## Sumário
 
-| Aula | Notebook | Conteúdo |
-| --- | --- | --- |
-| 1 | [Sensores ativos e a tecnologia RADAR](01_introdu%C3%A7%C3%A3o.ipynb) | Qualidades e limitações do sensoriamento ativo; Conceituar RAR; Descrever a geometria RAR; Conceituar SAR; Descrever a geometria SAR; Conceituar LiDAR. |
-| 2 | [Processamento SAR I — resolução e formação da imagem](02_processamento_sar.ipynb) | Distinguir resolução espacial e amostragem; Explicar compressão de pulso e focalização SAR; Relacionar algoritmos de formação e qualidade da imagem. |
-| 3 | [Processamento SAR II — produtos, calibração e multilook](03_processamento_multilook.ipynb) | Interpretar produtos e planejar o processamento; Explicar calibração radiométrica e correção geométrica; Analisar multilook e o compromisso entre variância e detalhe. |
-| 4 | [Ruído speckle — estatística e filtragem](04_ruido_speckle.ipynb) | Explicar a origem física e o modelo estatístico do speckle; Comparar filtros espaciais e adaptativos; Avaliar homogeneidade, bordas e adequação à aplicação. |
-| 5 | [Classificação SAR — treinamento, validação e inferência](05_classificacao_sar.ipynb) | Definir classes e atributos SAR; Separar treinamento, validação e teste sem vazamento; Interpretar métricas e executar inferência. |
-| 6 | [PolSAR e InSAR — polarização, fase e relevo](06_polsar_insar.ipynb) | Explicar polarimetria e mecanismos de espalhamento; Relacionar fase interferométrica e geometria; Descrever processamento InSAR e geração de MDT. |
-| 7 | [LiDAR I — aquisição, georreferenciamento e aplicações](07_lidar.ipynb) | Descrever aquisição LiDAR e retornos; Explicar georreferenciamento e fontes de incerteza; Relacionar aplicações, produtos e controle de qualidade. |
-| 8 | [LiDAR II — pré-processamento e descritores de forma](08_preprocessamento_lidar.ipynb) | Analisar vizinhanças e remover pontos espúrios com SOR; Explicar CSF e classificação de terreno; Aplicar voxelização e downsampling com escala explícita; Derivar descritores geométricos locais. |
-| 9 | [Registro I — referenciais, transformações e pontos homólogos](09_transformacoes_registro.ipynb) | Distinguir mudança de referencial e registro geométrico; Compor e inverter transformações entre espaços; Estimar transformação rígida por pontos homólogos. |
-| 10 | [Registro II — Iterative Closest Point e validação](10_icp.ipynb) | Explicar o ciclo de otimização ICP; Comparar funções objetivo e estratégias robustas; Validar registro e preparar a prática. |
-| 11 | [Classificação LiDAR — atributos, modelos e avaliação](11_classificacao_lidar.ipynb) | Construir atributos e uma legenda semântica; Comparar modelos e organizar treinamento e inferência; Avaliar classes e discutir limitações cartográficas. |
+- [Aula 01 - Sensores ativos e a tecnologia RADAR](01_introdu%C3%A7%C3%A3o.ipynb): Qualidades e limitações do sensoriamento ativo; Conceituar RAR; Descrever a geometria RAR; Conceituar SAR; Descrever a geometria SAR; Conceituar LiDAR.
+- [Aula 02 - Formação da imagem RADAR](02_processamento_sar_I.ipynb): 
+- [Aula 03 - InSAR](03_insar.ipynb): Interpretar produtos e planejar o processamento; Explicar calibração radiométrica e correção geométrica; Analisar multilook e o compromisso entre variância e detalhe.
+- [Aula 04 - PolSAR](04_polsar.ipynb): Explicar polarimetria e mecanismos de espalhamento; Relacionar fase interferométrica e geometria; Descrever processamento InSAR e geração de MDT.
+- [Aula 05 - LiDAR I — aquisição, georreferenciamento e aplicações](07_lidar.ipynb):Descrever aquisição LiDAR e retornos; Explicar georreferenciamento e fontes de incerteza; Relacionar aplicações, produtos e controle de qualidade.
+- [Aula 06 - LiDAR II — pré-processamento e descritores de forma](08_preprocessamento_lidar.ipynb): Analisar vizinhanças e remover pontos espúrios com SOR; Explicar CSF e classificação de terreno; Aplicar voxelização e downsampling com escala explícita; Derivar descritores geométricos locais.
+- [Aula 07 - Registro I — referenciais, transformações e pontos homólogos](09_transformacoes_registro.ipynb): Distinguir mudança de referencial e registro geométrico; Compor e inverter transformações entre espaços; Estimar transformação rígida por pontos homólogos.
+- [Registro II — Iterative Closest Point e validação](10_icp.ipynb): Explicar o ciclo de otimização ICP; Comparar funções objetivo e estratégias robustas; Validar registro e preparar a prática.
+- [Classificação LiDAR — atributos, modelos e avaliação](11_classificacao_lidar.ipynb):Construir atributos e uma legenda semântica; Comparar modelos e organizar treinamento e inferência; Avaliar classes e discutir limitações cartográficas.
 
 ## Ferramentas para as práticas
 
@@ -63,7 +59,7 @@ As ferramentas abaixo apoiam atividades futuras; não são requisitos para ler a
 CRIAR O AMBIENTE:
 
 ```powershell
-> python -m venv .venv
+> py -3.14  -m venv .venv
 > .\.venv\Scripts\Activate.ps1 
 (.venv) > python -m pip install --upgrade pip
 (.venv) > python -m pip install -r requirements.txt
