@@ -153,9 +153,7 @@ def contributions(save_image=False, show_flat_earth=False):
 
 def phase_unwrapping(save_image=False):
 
-  
-
-    # 1. Terreno plano e linha de extração do perfil
+      # 1. Terreno plano e linha de extração do perfil
     nx, ny = 500, 301
     x = np.linspace(0, 1000, nx)       # metros
     y = np.linspace(-300, 300, ny)     # metros
@@ -230,12 +228,9 @@ def phase_unwrapping(save_image=False):
         cax = ax.inset_axes([1.04, 0, 0.045, 1])
         cb = fig.colorbar(im, cax=cax)
         cb.set_label(unidade)
-        if j == 0:
-            cb.set_ticks([90, 100, 110])
-        else:
-            cb.set_ticks(np.arange(0, vmax + 0.01, 2*np.pi if j == 2 else np.pi))
-            cb.formatter = FuncFormatter(pi_fmt)
-            cb.update_ticks()
+        cb.set_ticks(np.arange(0, vmax + 0.01, 2*np.pi if j == 2 else np.pi))
+        cb.formatter = FuncFormatter(pi_fmt)
+        cb.update_ticks()
 
     # Perfis dos pixels da linha A–B, como no esquema de referência.
     ax_w.plot(x, perfil_w, color='black', lw=1.8)
