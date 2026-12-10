@@ -228,3 +228,5 @@ graphs/
 *.tif
 *.xml
 outputs/*
+.agents/*
+Prática 5 - RADAR_Sentinel 1_DEM.ipynb

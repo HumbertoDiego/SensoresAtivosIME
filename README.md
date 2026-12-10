@@ -1,6 +1,6 @@
 # Sensores Ativos — IME
 
-Aulas de Sensores Ativos (RADAR e LiDAR) para o 5º ano do Curso de Engenharia Cartográfica do Instituto Militar de Engenharia.
+Aulas de Sensores Ativos (radar e LiDAR) para o 5º ano do Curso de Engenharia Cartográfica do Instituto Militar de Engenharia.
 
 **Maj Diego · 1º semestre de 2027**
 
@@ -12,21 +12,25 @@ ORIGEM DA DISCIPLINA
 
 NECESSIDADE DE ALTERAÇÕES
 - Ensino por competências: caráter menos eletrônico, mais cartográfico/ambiental [aplicado];
-- Tendências na Geoinformação: acréscimo de tópicos referentes a LiDAR; avanço das IA's;
+- Tendências na Geoinformação: acréscimo de tópicos referentes a LiDAR; avanço das IAs;
 
 ![Plano do semestre](media/imgs/Sensores%20Ativos.png)
 
 ## Sumário
 
-- [Aula 01 - Sensores ativos e a tecnologia RADAR](01_introdu%C3%A7%C3%A3o.ipynb): Qualidades e limitações do sensoriamento ativo; Conceituar RAR; Descrever a geometria RAR; Conceituar SAR; Descrever a geometria SAR; Conceituar LiDAR.
-- [Aula 02 - Formação da imagem RADAR](02_processamento_sar_I.ipynb): 
-- [Aula 03 - InSAR](03_insar.ipynb): Interpretar produtos e planejar o processamento; Explicar calibração radiométrica e correção geométrica; Analisar multilook e o compromisso entre variância e detalhe.
-- [Aula 04 - PolSAR](04_polsar.ipynb): Explicar polarimetria e mecanismos de espalhamento; Relacionar fase interferométrica e geometria; Descrever processamento InSAR e geração de MDT.
-- [Aula 05 - LiDAR I — aquisição, georreferenciamento e aplicações](07_lidar.ipynb):Descrever aquisição LiDAR e retornos; Explicar georreferenciamento e fontes de incerteza; Relacionar aplicações, produtos e controle de qualidade.
+- [Aula 01](01_introdu%C3%A7%C3%A3o.ipynb): Sensores ativos e a tecnologia radar; Qualidades e limitações do sensoriamento ativo; Conceituar RAR; Descrever a geometria RAR; Conceituar SAR; Descrever a geometria SAR; Conceituar LiDAR.
+- [Aula 02](02_processamento_sar_I.ipynb): Processamento SAR I; Formação da imagem radar; Interpretar produtos SLC e GRD; Explicar distorções geométricas e radiométricas; Analisar speckle, multilooking e retroespalhamento; Conhecer o fluxo de processamento de imagens Sentinel-1.
+- [Aula 03](03_processamento_sar_II.ipynb): Processamento SAR II; Interferometria SAR; Construir e interpretar o par interferométrico; Relacionar fase, coerência e franjas; Explicar o desenrolamento da fase e sua relação com deslocamento e altura; Descrever a obtenção de MDE.
+- [Aula 04](04_RAM.ipynb): Projeto Radiografia da Amazônia;
+- [Aula 05](07_lidar.ipynb): Descrever aquisição LiDAR e retornos; Explicar georreferenciamento e fontes de incerteza; Relacionar aplicações, produtos e controle de qualidade.
 - [Aula 06 - LiDAR II — pré-processamento e descritores de forma](08_preprocessamento_lidar.ipynb): Analisar vizinhanças e remover pontos espúrios com SOR; Explicar CSF e classificação de terreno; Aplicar voxelização e downsampling com escala explícita; Derivar descritores geométricos locais.
 - [Aula 07 - Registro I — referenciais, transformações e pontos homólogos](09_transformacoes_registro.ipynb): Distinguir mudança de referencial e registro geométrico; Compor e inverter transformações entre espaços; Estimar transformação rígida por pontos homólogos.
 - [Registro II — Iterative Closest Point e validação](10_icp.ipynb): Explicar o ciclo de otimização ICP; Comparar funções objetivo e estratégias robustas; Validar registro e preparar a prática.
-- [Classificação LiDAR — atributos, modelos e avaliação](11_classificacao_lidar.ipynb):Construir atributos e uma legenda semântica; Comparar modelos e organizar treinamento e inferência; Avaliar classes e discutir limitações cartográficas.
+- [Classificação LiDAR — atributos, modelos e avaliação](11_classificacao_lidar.ipynb): Construir atributos e uma legenda semântica; Comparar modelos e organizar treinamento e inferência; Avaliar classes e discutir limitações cartográficas.
+
+## Práticas
+
+- [Prática 5 — RADAR Sentinel-1: DEM com SNAP e SNAPHU](Pr%C3%A1tica%205%20-%20RADAR_Sentinel%201_DEM.ipynb): consulta e download de duas cenas IW SLC, seleção de bursts, interferograma topográfico, desdobramento de fase e exportação de DEM experimental. Inclui preparação para Colab; requer conta CDSE, inspeção do par e recursos de RAM/disco compatíveis.
 
 ## Ferramentas para as práticas
 

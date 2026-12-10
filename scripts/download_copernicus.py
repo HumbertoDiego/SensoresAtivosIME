@@ -1,9 +1,11 @@
 from datetime import datetime, timedelta, timezone
+import getpass
 from pystac_client import Client
 from pathlib import Path
 import zipfile
 import requests
 from tqdm.auto import tqdm
+import getpass
 
 # Busca pública no catálogo STAC da Copernicus (não requer credenciais).
 def busca_cena_sentinel1_slc_iw(data = datetime(2026, 11, 26, 0, 0, 0, tzinfo=timezone.utc), lon_lat=[-60.0217, -3.1190], ascending=None ):
@@ -31,6 +33,12 @@ def busca_cena_sentinel1_slc_iw(data = datetime(2026, 11, 26, 0, 0, 0, tzinfo=ti
             return [item for item in cenas_slc if item.properties.get("sat:orbit_state") == "descending"]
     return cenas_slc
 
+def user_senha_input():
+    usuario = input('E-mail CDSE: ').strip()
+    senha = getpass.getpass('Senha CDSE: ')
+    return usuario, senha
+
+
 def get_coperinicus_credentials(file_path='copernicus_cred.txt'):
     """Lê as credenciais do Copernicus Data Space Ecosystem (CDSE) de um arquivo."""
     ## Run write one time with Copernicus Data Space Ecosystem (CDSE) credentials
@@ -38,9 +46,12 @@ def get_coperinicus_credentials(file_path='copernicus_cred.txt'):
     #   file.write("email:senha")
 
     ## Open file in read-only mode
-    with open(file_path, 'r', encoding='utf-8') as file:
-        txt = file.read()
-        usuario, senha = txt.split(":")
+    if not Path(file_path).exists():
+        return user_senha_input()
+    else:
+        with open(file_path, 'r', encoding='utf-8') as file:
+            txt = file.read()
+            usuario, senha = txt.split(":")
     return usuario, senha
 
 

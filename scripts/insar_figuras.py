@@ -25,7 +25,7 @@ def unwrap():
     strip=np.tile(wrapped,(35,1))
     axes[0,0].imshow(strip,cmap='twilight',vmin=-np.pi,vmax=np.pi,aspect='auto',extent=(0,1,0,1))
     axes[0,0].set(title='Percorra o terreno e acompanhe a repetição das cores',yticks=[],xlabel='Posição ao longo do perfil')
-    axes[0,1].plot(x,wrapped,color=BLUE); axes[0,1].set(title='Fase embrulhada: saltos de 2π',ylabel='rad',ylim=(-3.5,3.5))
+    axes[0,1].plot(x,wrapped,color=BLUE); axes[0,1].set(title='Fase enrolada: saltos de 2π',ylabel='rad',ylim=(-3.5,3.5))
     axes[1,0].plot(x,phase,color=RED,label='fase contínua prescrita')
     axes[1,0].plot(x,np.unwrap(wrapped),'--',color=BLUE,label='np.unwrap (apenas este perfil sem ruído)')
     axes[1,0].set(title='Desenrolar = recuperar múltiplos inteiros de 2π',xlabel='Posição',ylabel='rad')
@@ -132,7 +132,7 @@ def contributions(save_image=False, show_flat_earth=False):
                             arrowprops=dict(arrowstyle='->',color='#ffe34d',lw=2),zorder=9)
         obs_cb=fig.colorbar(obs_im,ax=cx,shrink=.82,pad=.03,ticks=[-np.pi,0,np.pi])
         obs_cb.ax.set_yticklabels(['−π','0','π'])
-        obs_cb.set_label('Fase embrulhada [rad]')
+        obs_cb.set_label('Fase enrolada [rad]')
         if show_flat_earth:
             raw_ax=fig.add_subplot(grid[row,2])
             # Reintroduz a fase geométrica do plano de referência antes de embrulhar.
@@ -146,7 +146,7 @@ def contributions(save_image=False, show_flat_earth=False):
             raw_cb=fig.colorbar(raw_im,ax=raw_ax,shrink=.82,pad=.03,
                                 ticks=[-np.pi,0,np.pi])
             raw_cb.ax.set_yticklabels(['−π','0','π'])
-            raw_cb.set_label('Fase embrulhada [rad]')
+            raw_cb.set_label('Fase enrolada [rad]')
     if save_image:
         save(fig,'contribuicoes.png')
     return fig
