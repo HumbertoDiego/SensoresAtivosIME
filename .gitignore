@@ -227,5 +227,7 @@ outputs/insar_kumamoto/
 graphs/
 *.tif
 *.xml
+!scripts/Interferograma_com_FaseTopo.xml
+!scripts/Interferograma_para_DEM.xml
 outputs/*
 .agents/*
