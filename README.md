@@ -4,37 +4,21 @@ Aulas de Sensores Ativos (radar e LiDAR) para o 5º ano do Curso de Engenharia C
 
 **Maj Diego · 1º semestre de 2027**
 
-ORIGEM DA DISCIPLINA
-
-- Projeto Radiografia da Amazônia (2007/2008): um olhar para os sensores ativos [ineficácia óptica];
-- Quebra de paradigma (DSG): produção x recursos humanos e tecnológicos;
-- Suporte a pesquisas envolvendo busca de soluções para o mapeamento amazônico.
-
-NECESSIDADE DE ALTERAÇÕES
-- Ensino por competências: caráter menos eletrônico, mais cartográfico/ambiental [aplicado];
-- Tendências na Geoinformação: acréscimo de tópicos referentes a LiDAR; avanço das IAs;
-
 ![Plano do semestre](media/imgs/Sensores%20Ativos.png)
 
 ## Sumário
 
-- [Aula 01](01_introdu%C3%A7%C3%A3o.ipynb): Sensores ativos e a tecnologia radar; Qualidades e limitações do sensoriamento ativo; Conceituar RAR; Descrever a geometria RAR; Conceituar SAR; Descrever a geometria SAR; Conceituar LiDAR.
-- [Aula 02](02_processamento_sar_I.ipynb): Processamento SAR I; Formação da imagem radar; Interpretar produtos SLC e GRD; Explicar distorções geométricas e radiométricas; Analisar speckle, multilooking e retroespalhamento; Conhecer o fluxo de processamento de imagens Sentinel-1.
-- [Aula 03](03_processamento_sar_II.ipynb): Processamento SAR II; Interferometria SAR; Construir e interpretar o par interferométrico; Relacionar fase, coerência e franjas; Explicar o desenrolamento da fase e sua relação com deslocamento e altura; Descrever a obtenção de MDE.
-- [Aula 04](04_RAM.ipynb): Projeto Radiografia da Amazônia;
-- [Aula 05](07_lidar.ipynb): Descrever aquisição LiDAR e retornos; Explicar georreferenciamento e fontes de incerteza; Relacionar aplicações, produtos e controle de qualidade.
-- [Aula 06 - LiDAR II — pré-processamento e descritores de forma](08_preprocessamento_lidar.ipynb): Analisar vizinhanças e remover pontos espúrios com SOR; Explicar CSF e classificação de terreno; Aplicar voxelização e downsampling com escala explícita; Derivar descritores geométricos locais.
-- [Aula 07 - Registro I — referenciais, transformações e pontos homólogos](09_transformacoes_registro.ipynb): Distinguir mudança de referencial e registro geométrico; Compor e inverter transformações entre espaços; Estimar transformação rígida por pontos homólogos.
-- [Registro II — Iterative Closest Point e validação](10_icp.ipynb): Explicar o ciclo de otimização ICP; Comparar funções objetivo e estratégias robustas; Validar registro e preparar a prática.
-- [Classificação LiDAR — atributos, modelos e avaliação](11_classificacao_lidar.ipynb): Construir atributos e uma legenda semântica; Comparar modelos e organizar treinamento e inferência; Avaliar classes e discutir limitações cartográficas.
+- [Aula 01 — Sensores ativos e tecnologia radar](01_introdu%C3%A7%C3%A3o.ipynb) · Sensoriamento ativo, geometria de aquisição, radares de abertura real e sintética (RAR e SAR) e princípios do LiDAR.
+- [Aula 02 — Processamento SAR I](02_processamento_sar_I.ipynb) · Formação da imagem, produtos SLC e GRD, distorções, retroespalhamento, speckle e processamento de dados Sentinel-1.
+- [Aula 03 — Processamento SAR II](03_processamento_sar_II.ipynb) · Interferometria SAR, coerência, franjas, desdobramento de fase e geração de modelos digitais de elevação (MDE).
+- [Aula 04 — Projeto Radiografia da Amazônia](04_RAM.ipynb) · Planejamento dos voos, apoio de campo, processamento das bandas X e P e aplicações dos produtos cartográficos.
+- [Aula 05 — Introdução ao LiDAR e às nuvens de pontos 3D](05_introdu%C3%A7%C3%A3o_lidar.ipynb) · Aquisição e retornos, georreferenciamento, formatos de arquivo, SLAM e controle de qualidade.
+- [Aula 06 — Processamento LiDAR I](06_processamento_lidar_I.ipynb) · Vizinhanças, remoção de pontos espúrios com SOR, voxelização, redução de amostras e transformações rígidas.
+- [Aula 07 — Processamento LiDAR II](07_processamento_lidar_II.ipynb) · Mudança de referencial, registro por pontos homólogos, composição de transformações e classificação do terreno com CSF.
+- [Aula 08 — Registro com ICP e validação](08_icp.ipynb) · Algoritmo Iterative Closest Point, funções objetivo, estratégias robustas e validação do registro.
+- [Aula 09 — Classificação LiDAR](09_classificacao_lidar.ipynb) · Atributos geométricos, classes, treinamento de modelos, inferência e avaliação dos resultados.
 
-## Práticas
-
-- [Prática 5 — RADAR Sentinel-1: DEM com SNAP e SNAPHU](Pr%C3%A1tica%205%20-%20RADAR_Sentinel%201_DEM.ipynb): consulta e download de duas cenas IW SLC, seleção de bursts, interferograma topográfico, desdobramento de fase e exportação de DEM experimental. Inclui preparação para Colab; requer conta CDSE, inspeção do par e recursos de RAM/disco compatíveis.
-
-## Ferramentas para as práticas
-
-As ferramentas abaixo apoiam atividades futuras; não são requisitos para ler as aulas. A instalação deve acompanhar o ambiente e a atividade proposta.
+## Ferramentas:
 
 - Google Colab, Python e Jupyter.
 - VS Code e extensão Jupyter.
@@ -57,7 +41,7 @@ As ferramentas abaixo apoiam atividades futuras; não são requisitos para ler a
 > python -c "import sys; print(sys.executable)" # C:\Users\...\Python\pythoncore-3.12-64\python.exe
 > python -m venv .venv
 > .\.venv\Scripts\Activate.ps1 
-(.venv) > python -c "import sys; print(sys.executable)" # ...\cdg-ime\.venv\Scripts\python.exe
+(.venv) > python -c "import sys; print(sys.executable)" # ...\SensoresAtivosIME\.venv\Scripts\python.exe
 ```
 
 CRIAR O AMBIENTE:
@@ -89,8 +73,8 @@ SELECIONAR O KERNEL NO VS CODE:
 
 <!--
 git pull sa main
-git add * ; git commit -m "aula update"; git push ajustamento main
-jupyter nbconvert --to slides 05_mmq_weighted.ipynb --TagRemovePreprocessor.remove_input_tags="hide_input" --SlidesExporter.reveal_scroll=True --post serve
+git add * ; git commit -m "aula update"; git push sa main
+jupyter nbconvert --to slides "05_introdução_lidar.ipynb" --TagRemovePreprocessor.remove_input_tags="hide_input" --SlidesExporter.reveal_scroll=True --post serve
 
 reset
 git init
