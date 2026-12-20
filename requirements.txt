@@ -16,3 +16,4 @@ folium
 contextily
 gdown
 ipython-autotime
+sympy
