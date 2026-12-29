@@ -7,6 +7,9 @@ matplotlib
 ipywidgets
 laspy[lazrs]
 open3d
+plotly
+pandas
+scikit-learn
 pystac-client>=0.8,<1
 requests>=2.32,<3
 tqdm>=4.66,<5
