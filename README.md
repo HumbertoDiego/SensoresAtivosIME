@@ -2,30 +2,34 @@
 
 Aulas de Sensores Ativos (radar e LiDAR) para o 5º ano do Curso de Engenharia Cartográfica do Instituto Militar de Engenharia.
 
-**Maj Diego · 1º semestre de 2027**
+**Maj Diego: 1º semestre de 2027**
 
 ![Plano do semestre](media/imgs/Sensores%20Ativos.png)
 
 ## Sumário
 
-- [Aula 01 — Sensores ativos e tecnologia radar](01_introdu%C3%A7%C3%A3o.ipynb) · Sensoriamento ativo, geometria de aquisição, radares de abertura real e sintética (RAR e SAR) e princípios do LiDAR.
-- [Aula 02 — Processamento SAR I](02_processamento_sar_I.ipynb) · Formação da imagem, produtos SLC e GRD, distorções, retroespalhamento, speckle e processamento de dados Sentinel-1.
-- [Aula 03 — Processamento SAR II](03_processamento_sar_II.ipynb) · Interferometria SAR, coerência, franjas, desdobramento de fase e geração de modelos digitais de elevação (MDE).
-- [Aula 04 — Projeto Radiografia da Amazônia](04_RAM.ipynb) · Planejamento dos voos, apoio de campo, processamento das bandas X e P e aplicações dos produtos cartográficos.
-- [Aula 05 — Introdução ao LiDAR e às nuvens de pontos 3D](05_introdu%C3%A7%C3%A3o_lidar.ipynb) · Aquisição e retornos, georreferenciamento, formatos de arquivo, SLAM e controle de qualidade.
-- [Aula 06 — Processamento LiDAR I](06_processamento_lidar_I.ipynb) · Vizinhanças, remoção de pontos espúrios com SOR, voxelização, redução de amostras e transformações rígidas.
-- [Aula 07 — Processamento LiDAR II](07_processamento_lidar_II.ipynb) · Mudança de referencial, registro por pontos homólogos, composição de transformações e classificação do terreno com CSF.
-- [Aula 08 — Registro com ICP e validação](08_icp.ipynb) · Algoritmo Iterative Closest Point, funções objetivo, estratégias robustas e validação do registro.
-- [Aula 09 — Classificação LiDAR](09_classificacao_lidar.ipynb) · Atributos geométricos, classes, treinamento de modelos, inferência e avaliação dos resultados.
+- [Aula 01 — Sensores ativos e a tecnologia radar](01_introdu%C3%A7%C3%A3o.ipynb): Princípios de radar e LiDAR, polarização, geometria de aquisição, radares de abertura real e sintética (RAR e SAR) e dados Sentinel-1.
+- [Aula 02 — Processamento SAR I](02_processamento_sar_I.ipynb): Formação e distorções da imagem SAR, produtos SLC e GRD, análise anual do retroespalhamento e classificação de imagens Sentinel-1.
+- [Aula 03 — Processamento SAR II](03_processamento_sar_II.ipynb): Interferometria SAR (InSAR), coerência, franjas, desdobramento de fase e geração de um modelo digital de elevação (MDE) com imagens Sentinel-1.
+- [Aula 04 — O Projeto Radiografia da Amazônia](04_RAM.ipynb): Planejamento das faixas de voo, apoio de campo, combinação das bandas X e P e extração de altimetria, hidrografia e planimetria.
+- [Aula 05 — Introdução ao LiDAR e às nuvens de pontos 3D](05_introdu%C3%A7%C3%A3o_lidar.ipynb): Aquisição de pontos, integração com IMU e GNSS, atributos da nuvem, localização e mapeamento simultâneos (SLAM) e transformações entre os espaços imagem e objeto.
+- [Aula 06 — Processamento LiDAR I](06_processamento_lidar_I.ipynb): Remoção de pontos espúrios com SOR, voxelização, filtragem do terreno com CSF e rasterização para gerar um modelo digital do terreno (MDT).
+- [Aula 07 — Processamento LiDAR II](07_processamento_lidar_II.ipynb): Análise de vizinhanças por componentes principais (PCA), descritores de superfície e de borda e classificação de árvores em uma nuvem simulada.
+- [Aula 08 — Registro LiDAR I](08_registro_lidar_I.ipynb): Registro por mínimos quadrados não lineares, descritores baseados em histogramas (3D HoG, SPFH e FPFH) e análise do registro global e de seu refinamento.
+- [Aula 09 — Registro LiDAR II com Iterative Closest Point (ICP)](09_registro_lidar_II.ipynb): Registro com e sem correspondências conhecidas, falhas do ICP, estratégias robustas e comparação das variantes ponto a ponto e ponto a plano.
 
 ## Ferramentas:
 
-- Google Colab, Python e Jupyter.
+- Google Colab e Jupyter.
 - VS Code e extensão Jupyter.
 - ESA SNAP: processamento de produtos SAR.
 - GDAL: dados raster, vetoriais e sistemas de referência.
 - CloudCompare: inspeção e processamento de nuvens.
-- laspy: leitura e escrita LAS/LAZ; Open3D: geometria e registro; scikit-learn: classificação e métricas; PyTorch: modelos de aprendizado profundo.
+- Python:
+    - laspy: leitura e escrita LAS/LAZ; 
+    - Open3D: geometria e registro; 
+    - scikit-learn: classificação e métricas; 
+    - PyTorch: modelos de aprendizado profundo.
 
 ## DICAS PARA GERENCIAR MÚLTIPLAS VERSÕES PYTHON:
 
@@ -47,7 +51,7 @@ Aulas de Sensores Ativos (radar e LiDAR) para o 5º ano do Curso de Engenharia C
 CRIAR O AMBIENTE:
 
 ```powershell
-> py -3.14  -m venv .venv
+> py -3.14 -m venv .venv
 > .\.venv\Scripts\Activate.ps1 
 (.venv) > python -m pip install --upgrade pip
 (.venv) > python -m pip install -r requirements.txt
